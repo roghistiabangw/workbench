@@ -37,3 +37,8 @@ python -m workbench note-list
 - Task review: `task-add`, `task-status`, and `task-list --status todo`.
 - Snippet capture: `snippet-add` and `snippet-search`.
 - Project checklists: `checklist-add`, `checklist-item-add`, `checklist-progress`.
+
+
+## Status
+
+Core features implemented: notes, tasks, snippets, checklists, reports, and self-check.

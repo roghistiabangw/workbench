@@ -15,6 +15,7 @@ from workbench.models import (
 )
 from workbench.storage import load_state, save_state
 from workbench.services import (
+    self_check,
     find_task_fast,
     build_task_index,
     friendly_message,
@@ -840,6 +841,11 @@ class WorkbenchSmokeTests(unittest.TestCase):
 
         self.assertEqual(workbench.__version__, "0.1.0")
         self.assertEqual(workbench.PROJECT_NAME, "workbench")
+
+    def test_self_check(self) -> None:
+        result = self_check()
+
+        self.assertTrue(result["ok"])
 
 
 

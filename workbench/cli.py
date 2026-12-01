@@ -14,6 +14,7 @@ from .models import (
 )
 from .storage import load_state, save_state
 from .services import (
+    self_check,
     weekly_report,
     daily_review,
     search_all,
@@ -178,6 +179,8 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("review")
 
     subparsers.add_parser("weekly-report")
+
+    subparsers.add_parser("self-check")
     return parser
 
 
@@ -374,6 +377,12 @@ def main(argv: list[str] | None = None) -> int:
         state = load_state(args.data)
         print(json.dumps(weekly_report(state), ensure_ascii=False, sort_keys=True))
         return 0
+
+
+    if args.command == "self-check":
+        result = self_check()
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        return 0 if result.get("ok") else 1
 
     parser.print_help()
     return 0
